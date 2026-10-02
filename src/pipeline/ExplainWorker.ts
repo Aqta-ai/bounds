@@ -7,8 +7,8 @@ import { buildPrivacySummary } from '../utils/summaryUtils'
 // ExplainWorker: generates a plain-English privacy summary for the audit
 // log. Until v0.3.0 this called Xenova/LaMini-Flan-T5-77M in a Web Worker
 // (~80 MB second model). Replaced with Gemma 4 via Ollama so the same
-// model that flags contextual PHI also writes the summary: single
-// dependency, one trust story. If Gemma is unavailable the deterministic
+// model that flags contextual PHI also writes the summary, with no second
+// model to download. If Gemma is unavailable the deterministic
 // buildPrivacySummary template carries the audit log.
 // ---------------------------------------------------------------------------
 

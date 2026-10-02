@@ -62,7 +62,7 @@ export function App() {
         // Show deterministic summary immediately, no spinner needed
         setReviewAiSummary(buildPrivacySummary(dr.detections))
         setReviewAiSummaryLoading(false)
-        // Flan-T5 still runs in background (for audit .json), but we don't block the UI on it
+        // The model-written summary for the audit .json runs in the background; the UI does not wait for it
         generateSummary(dr.detections).catch(() => {})
         setStep(2)
       } catch (err) {

@@ -704,12 +704,12 @@ export function detectRegex(
       const matchText = (captureGroup != null ? match[captureGroup] : match[0])?.trim() ?? ''
       if (matchText.length < 2) continue
 
-      // Bug #1 fix: ID_NUMBER from label-context patterns can match purely-alphabetic
+      // ID_NUMBER from label-context patterns can match purely-alphabetic
       // word fragments (e.g. "number" from "Policy number:", "ENTIAL" from a split
       // "CONFIDENTIAL"). Real policy/insurance/membership IDs always contain digits.
       if (type === 'ID_NUMBER' && !/\d/.test(matchText)) continue
 
-      // Bug #2 fix: medical scoring system names (ICD-10, PHQ-9, GAD-7 …) are code
+      // Medical scoring system names (ICD-10, PHQ-9, GAD-7 …) are code
       // system identifiers, not patient IDs: exclude from ID_NUMBER detections.
       if (type === 'ID_NUMBER' && MEDICAL_SCALE_EXCLUSION.test(matchText)) continue
 
@@ -746,7 +746,7 @@ export function detectRegex(
     }
   }
 
-  // Bug #3 fix: IBAN digit-groups are re-matched as local phone numbers (e.g.
+  // IBAN digit-groups are re-matched as local phone numbers (e.g.
   // the "0483 5012 3456 7800" portion of "CH91 0483 5012 3456 7800 00").
   // Remove any PHONE detection whose normalised digit string is a substring of
   // an IBAN or CREDIT_CARD detection on the same page.

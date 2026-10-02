@@ -118,7 +118,7 @@ export async function generateDemoPdf(): Promise<File> {
   // Pure-narrative section: no ICD codes, no labels, no structured format.
   // Regex + BERT NER cannot meaningfully catch these: this is the exact
   // surface Gemma 4 contextual PHI is for (HIPAA Safe Harbor identifier #17,
-  // catch-all clause). Used as the visual contrast in the demo screencast.
+  // catch-all clause).
   rule(p2)
   draw(p2, 'FAMILY & LIFESTYLE HISTORY', { f: bold, size: 11 })
   gap(0.3)
@@ -156,10 +156,11 @@ export async function generateDemoPdf(): Promise<File> {
 }
 
 /**
- * Generates a scanned-style CV with Anya's photo.
+ * Generates a scanned-style synthetic ID card. The portrait is read from
+ * /lea.jpeg when it is present (not committed; the card renders without it).
  * The entire page is rendered to a canvas, exported to PNG, then embedded
  * as an image in the PDF. Because there is no text layer, requiresOCR
- * fires and Tesseract reads the text. Used to demo the OCR pipeline.
+ * fires and Tesseract reads the text. Exercises the OCR pipeline.
  */
 export async function generateOCRDemoPdf(): Promise<File> {
   // Landscape A4: feels like a phone photo of an ID on a desk

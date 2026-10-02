@@ -1,9 +1,8 @@
 import type { Detection } from '../types'
 
 /**
- * Produces a sharp, context-aware privacy summary based on what was actually
- * detected. Reads like a privacy expert wrote it: specific types named,
- * most sensitive first, ends with a clear outcome statement.
+ * Builds a privacy summary from what was actually detected: specific types
+ * named, most sensitive first, ending with an outcome statement.
  */
 export function buildPrivacySummary(
   detections: Detection[],

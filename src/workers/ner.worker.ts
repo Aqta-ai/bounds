@@ -7,9 +7,9 @@ import { mergePersonSpans, type RawNERDetection } from '../pipeline/NERWorker'
 // Allow remote model downloads (cached after first load)
 env.allowRemoteModels = true
 env.allowLocalModels = false
-// Point ORT to CDN for its WASM binaries. They are not bundled by Vite
-// and would 404 if loaded from the app origin. The JS bundle is already
-// pre-bundled by Vite (optimizeDeps.include); only the .wasm files need CDN.
+// Point ORT at its WASM binaries. Vite does not bundle them, so they are
+// self-hosted in public/ (ort-wasm*.wasm) and served from the app origin.
+// The JS is pre-bundled by Vite (optimizeDeps.include).
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ;(env as any).backends.onnx.wasm.wasmPaths = '/'   // self-hosted: public/ort-wasm*.wasm, same 1.14.0 build transformers bundles
 // Single-threaded WASM: prevents SharedArrayBuffer/Atomics issues in workers.

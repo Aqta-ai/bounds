@@ -309,7 +309,7 @@ export function RedactionReview({
         </div>
       </div>
 
-      {/* AI privacy summary: Flan-T5 generated, streamed in as ready */}
+      {/* Privacy summary, generated on the device, shown when ready */}
       {(aiSummary || aiSummaryLoading) && (
         <div className="rounded-xl border border-brand-green/25 bg-brand-green/5 px-4 py-3 flex gap-3 items-start">
           <Sparkles className="w-4 h-4 text-brand-green shrink-0 mt-0.5" />

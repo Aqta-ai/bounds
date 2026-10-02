@@ -61,8 +61,8 @@ export default defineConfig({
           },
           {
             // ONNX Runtime WASM binaries served from jsDelivr CDN.
-            // These are required by @xenova/transformers for NER and Explain
-            // workers: without caching, offline use fails even after first load.
+            // These are required by @xenova/transformers for the NER worker:
+            // without caching, offline use fails even after first load.
             urlPattern: /https:\/\/cdn\.jsdelivr\.net\/npm\/onnxruntime-web.*\.(wasm|js)(\?.*)?$/,
             handler: 'CacheFirst' as const,
             options: {
@@ -81,8 +81,8 @@ export default defineConfig({
             },
           },
           {
-            // Hugging Face weights: BERT NER (~179 MB), Flan-T5 (~80 MB), and
-            // WebLLM Gemma 4 (~1.5 GB) all resolve to huggingface.co or its
+            // Hugging Face weights: BERT NER (~179 MB) and WebLLM Gemma 4
+            // (~1.5 GB) both resolve to huggingface.co or its
             // LFS / xet CDN. Without an explicit SW cache rule the entries
             // transformers.js / WebLLM put in the Cache API are vulnerable to
             // eviction under storage pressure, forcing a re-download on the

@@ -24,9 +24,9 @@ Please open an issue before starting large changes so we can align on approach. 
 
 | Channel | Use for |
 |---------|---------|
-| [GitHub Issues](https://github.com/Aqta-ai/bounds/issues) | Bugs, feature requests |
-| [GitHub Discussions](https://github.com/Aqta-ai/bounds/discussions) | Questions, ideas |
-| Email [hello@aqta.ai](mailto:hello@aqta.ai) | Private matters, security |
+| [GitHub Issues](https://github.com/Aqta-ai/bounds/issues) | Bugs, feature requests, questions |
+| Email [hello@aqta.ai](mailto:hello@aqta.ai) | Private matters |
+| Email [security@aqta.ai](mailto:security@aqta.ai) | Security reports |
 
 ---
 
@@ -45,7 +45,7 @@ Violations may result in warnings or bans. Report issues to [hello@aqta.ai](mail
 
 ## Recognition
 
-Contributors are listed in the README, credited in release notes, and mentioned in blog posts (with permission).
+Contributors are credited in release notes, with their permission.
 
 ---
 

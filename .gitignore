@@ -70,3 +70,7 @@ og-preview/
 *.og.png
 *.og.html
 eng.traineddata
+
+# Python bytecode
+__pycache__/
+*.pyc

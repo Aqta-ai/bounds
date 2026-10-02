@@ -1,6 +1,6 @@
 {
   "app_title": "bounds",
-  "app_tagline": "Private PDF Redaction,everything runs in your browser",
+  "app_tagline": "Private PDF Redaction, everything runs in your browser",
   "step_upload": "Upload",
   "step_analyse": "Analyse",
   "step_review": "Review",
@@ -51,7 +51,7 @@
   "restore_download_csv": "Download as CSV",
   "restore_back": "Restore another document",
   "restore_clarification": "The redacted PDF has permanent black boxes. Bounds restores the original values, not the file. Use this log to reference what was hidden.",
-  "restore_error_invalid": "Decryption failed,check you are using the matching .bounds and .key pair.",
+  "restore_error_invalid": "Decryption failed, check you are using the matching .bounds and .key pair.",
   "start_over": "Redact another document",
   "privacy_badge": "On-device · no uploads",
   "drop_error_pdf_only": "Please upload a PDF file.",

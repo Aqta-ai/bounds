@@ -7,7 +7,7 @@
   "step_export": "Easpórtáil",
   "hero_headline": "Redact PDFs. Nothing leaves your device.",
   "hero_tagline": "Glanaigh roimh thú a sheoladh.",
-  "hero_sub": "BERT NER detects names, addresses, IBANs, health data, and more across ten trained languages plus mBERT cross-lingual transfer to ~94 more, entirely on your device. Permanently flat redacted PDF. Encrypted vault to restore originals. Audit log for compliance. No server. No account.",
+  "hero_sub": "BERT NER detects names, addresses, IBANs, health data, and more across ten trained languages plus mBERT cross-lingual transfer to ~94 more, entirely on your device. Permanently flat redacted PDF. Encrypted vault to restore originals. A signed record of what was removed. No server. No account.",
   "drop_prompt": "Tarraing PDFanna anseo nó cliceáil chun é a roghnú",
   "drop_hint": "Only PDF files. Nothing leaves your device.",
   "language_label": "Teanga",
@@ -122,12 +122,11 @@
   "loading_verify_hint": "Verify: open DevTools → Network → confirm no request body contains your filename",
   "loading_model_mb": "{downloaded} MB / {total} MB, downloading once, cached forever",
   "loading_model_local": "Models run on your device, your file is never uploaded",
-  "about_tagline": "Glanadh PDF príobháideach. Cúig shraith braite ar an ngléas.",
+  "about_tagline": "Glanadh PDF príobháideach. Four detection layers in your browser, plus an optional Gemma 4 layer when you run Bounds locally with Ollama.",
   "about_zero_network": "Zero network requests once loaded. Models fetch once from public CDNs and cache; your documents never touch a server. Verifiable in DevTools.",
   "about_bert_stack": "Gemma 4 E2B contextual PHI · BERT multilingual NER · Tesseract OCR · face detection · 40+ regex patterns across 9 languages",
   "about_reversible": "Pages are rasterised on export: text layer destroyed, not covered. Reversible via AES-256-GCM encrypted vault.",
   "about_annotations": "Legal footer stamps and per-page annotations. Add redaction notes directly to the exported PDF.",
-  "about_audit": "Signed audit report: risk score, PII breakdown by type, GDPR Art. 83 and FADP Art. 60 exposure mapping.",
   "about_built_by": "Bounds · Apache-2.0 Licence",
   "about_source": "View source",
   "options_custom": "Custom",
@@ -174,5 +173,5 @@
   "footer_github": "GitHub",
   "footer_chrome_ext": "Chrome extension",
   "drop_privacy_note": "Ritheann an IS go léir go háitiúil trí WebAssembly. Tar éis an chéad luchtaithe, gan uaslódáil, gan freastalaí.",
-  "about_extension": "Síneadh Chrome roghnach a thapaíonn uaslódálacha PDF ar aon suíomh (Gmail, tairseacha othair, bainc). Suiteáil ar leithligh ón Chrome Web Store."
+  "about_extension": "Optional Chrome extension: offers a reminder before you upload a PDF; it does not read or send the file. Install separately from the Chrome Web Store."
 }

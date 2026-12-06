@@ -7,11 +7,12 @@ import type { Detection } from '../types'
 export function buildPrivacySummary(
   detections: Detection[],
   residualRisk?: 'clean' | 'low' | 'medium' | 'high' | 'critical',
+  stage: 'review' | 'export' = 'export',
 ): string {
   const enabled = detections.filter((d) => d.enabled)
 
   if (enabled.length === 0) {
-    return 'No personal data detected. This document appears clean and is safe to share as-is.'
+    return 'Bounds found no personal data with its detectors. Check the document yourself before sharing.'
   }
 
   const types = new Set(enabled.map((d) => d.type))
@@ -62,9 +63,13 @@ export function buildPrivacySummary(
   const count = enabled.length
   const isClean = !residualRisk || residualRisk === 'clean' || residualRisk === 'low'
 
-  const outcome = isClean
-    ? `All ${count} item${count !== 1 ? 's' : ''} permanently redacted. The text layer has been destroyed and replaced with flat images, so no data can be extracted, copied, or recovered without your .key file.`
-    : `${count} item${count !== 1 ? 's' : ''} redacted. Review any unselected detections before sharing.`
+  // Before export nothing has been redacted yet, so the review screen only
+  // says what is selected.
+  const outcome = stage === 'review'
+    ? `${count} item${count !== 1 ? 's' : ''} selected for redaction.`
+    : isClean
+      ? `${count} selected item${count !== 1 ? 's are' : ' is'} flattened into images on the redacted pages. Items you did not select, and anything Bounds did not detect, remain.`
+      : `${count} item${count !== 1 ? 's' : ''} redacted. Review any unselected detections before sharing.`
 
   return `${lead}. ${outcome}`
 }

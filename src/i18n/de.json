@@ -127,7 +127,6 @@
   "about_bert_stack": "Gemma 4 E2B kontextuelles PHI · BERT mehrsprachiges NER · Tesseract OCR · Gesichtserkennung · 40+ Regex-Muster in 9 Sprachen",
   "about_reversible": "Geschwärzte Seiten werden gerastert. Textebene wird zerstört, nicht überdeckt. Reversibel mit AES-256-GCM-Schlüsseldatei.",
   "about_annotations": "Rechtlicher Footer und Seitenanmerkungen. Notizen direkt ins PDF einfügen, wie Adobe Acrobat-Kommentare.",
-  "about_audit": "Prüfbericht enthalten: Risikobewertung, Aufschlüsselung nach Datenkategorie, DSGVO Art. 83-Exposition.",
   "about_built_by": "Bounds · Apache-2.0 Licence",
   "about_source": "Quellcode",
   "options_custom": "Benutzerdefiniert",
@@ -174,5 +173,5 @@
   "footer_github": "GitHub",
   "footer_chrome_ext": "Chrome-Erweiterung",
   "drop_privacy_note": "Alle KI läuft lokal via WebAssembly. Nach dem ersten Laden: keine Uploads, keine Server.",
-  "about_extension": "Optionale Chrome-Erweiterung erfasst PDF-Uploads auf jeder Website (Gmail, Patientenportale, Banken). Separat über den Chrome Web Store installieren."
+  "about_extension": "Optional Chrome extension: offers a reminder before you upload a PDF; it does not read or send the file. Install separately from the Chrome Web Store."
 }

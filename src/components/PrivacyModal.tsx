@@ -31,8 +31,8 @@ export function PrivacyModal({ onClose }: Props) {
           <div className="flex items-start gap-3">
             <WifiOff className="w-4 h-4 text-brand-green mt-0.5 shrink-0" />
             <div>
-              <p className="text-sm font-semibold text-gray-800">No data ever leaves your device</p>
-              <p className="text-xs text-gray-500 mt-0.5">All PDF processing, AI inference, and encryption happens entirely inside your browser. We have no server that receives your files - not even metadata.</p>
+              <p className="text-sm font-semibold text-gray-800">Document content never leaves your browser</p>
+              <p className="text-xs text-gray-500 mt-0.5">All PDF processing, AI inference, and encryption happens entirely inside your browser. We have no server that receives your files - not even metadata. On first use the app downloads model files and OCR language packs from Hugging Face and tessdata.projectnaptha.com; those requests carry no document content.</p>
             </div>
           </div>
           <div className="flex items-start gap-3">

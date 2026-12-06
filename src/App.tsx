@@ -60,7 +60,7 @@ export function App() {
         setPageCount(dr.pageCount)
         setDetectionResult(dr)
         // Show deterministic summary immediately, no spinner needed
-        setReviewAiSummary(buildPrivacySummary(dr.detections))
+        setReviewAiSummary(buildPrivacySummary(dr.detections, undefined, 'review'))
         setReviewAiSummaryLoading(false)
         // The model-written summary for the audit .json runs in the background; the UI does not wait for it
         generateSummary(dr.detections).catch(() => {})
@@ -100,7 +100,7 @@ export function App() {
           const buf = await item.file.arrayBuffer()
           const dr = await runDetection(buf, item.file.name, language, () => {})
           const res = await buildRedactedPdf(buf, dr.detections, dr, DEFAULT_REDACTION_OPTIONS, () => {})
-          // Proof of removal and a signed record per file, exactly as the
+          // An output scan and a signed record per file, exactly as the
           // single-file export does. A scan that cannot run is recorded as null.
           let scan: ResidualScanResult | null = null
           try { scan = await runResidualScan(res.redactedPdfBytes, res.detections, language, browserResidualScanDeps) } catch { scan = null }
@@ -248,7 +248,7 @@ export function App() {
                 {t('hero_tagline')}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-1.5 mt-3">
-                {['Gemma 4', 'GDPR Art. 9', 'FADP Art. 5', 'HIPAA Safe Harbor', 'AES-256-GCM'].map((badge) => (
+                {['Gemma 4', 'AES-256-GCM'].map((badge) => (
                   <span key={badge} className="text-xs font-medium text-gray-400 border border-gray-200 rounded-full px-2 py-0.5 whitespace-nowrap">{badge}</span>
                 ))}
               </div>

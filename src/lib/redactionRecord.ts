@@ -2,7 +2,7 @@
  * The signed redaction record, built in one place so the single-file export
  * and the batch path produce the same object. Signed on this device with the
  * persistent Ed25519 key; bound to the SHA-256 of the redacted PDF; carries the
- * proof-of-removal scan (or null, stated as such, never omitted).
+ * output scan (or null, stated as such, never omitted).
  */
 import type { Detection, PipelineResult } from '../types'
 import { PII_TYPE_LABELS } from '../utils/colors'

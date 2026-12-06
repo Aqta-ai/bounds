@@ -1,5 +1,5 @@
 /**
- * Proof of removal.
+ * Output scan.
  *
  * A redacted PDF that merely looks redacted is the classic failure of this
  * category: a black box drawn over text that a copy-paste recovers. Bounds

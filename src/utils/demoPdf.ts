@@ -117,8 +117,7 @@ export async function generateDemoPdf(): Promise<File> {
 
   // Pure-narrative section: no ICD codes, no labels, no structured format.
   // Regex + BERT NER cannot meaningfully catch these: this is the exact
-  // surface Gemma 4 contextual PHI is for (HIPAA Safe Harbor identifier #17,
-  // catch-all clause).
+  // surface the optional Gemma 4 layer is for: health details written in prose.
   rule(p2)
   draw(p2, 'FAMILY & LIFESTYLE HISTORY', { f: bold, size: 11 })
   gap(0.3)

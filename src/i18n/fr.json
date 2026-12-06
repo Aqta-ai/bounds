@@ -127,7 +127,6 @@
   "about_bert_stack": "Gemma 4 E2B PHI contextuel · BERT NER multilingue · Tesseract OCR · détection de visages · 40+ motifs regex en 9 langues",
   "about_reversible": "Les pages caviardées sont rastérisées. La couche texte est détruite, pas couverte. Réversible avec le fichier de clé AES-256-GCM.",
   "about_annotations": "Pied de page légal et annotations de page. Ajoutez des notes directement dans le PDF, comme les commentaires Adobe Acrobat.",
-  "about_audit": "Rapport d'audit inclus : score de risque, détail par type d'information, exposition RGPD Art. 83.",
   "about_built_by": "Bounds · Apache-2.0 Licence",
   "about_source": "Source",
   "options_custom": "Personnalisé",
@@ -174,5 +173,5 @@
   "footer_github": "GitHub",
   "footer_chrome_ext": "Extension Chrome",
   "drop_privacy_note": "Toute l'IA s'exécute localement via WebAssembly. Après le premier chargement, aucun téléversement, aucun serveur.",
-  "about_extension": "Extension Chrome facultative qui intercepte les téléversements PDF sur n'importe quel site (Gmail, portails patient, banques). À installer séparément depuis le Chrome Web Store."
+  "about_extension": "Optional Chrome extension: offers a reminder before you upload a PDF; it does not read or send the file. Install separately from the Chrome Web Store."
 }

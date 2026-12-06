@@ -116,7 +116,7 @@ export function ExportPanel({ result, onStartOver, onGoBack, t }: Props) {
   // Sanitize filename: strip path traversal chars and characters invalid on Windows/macOS
   const safeName = documentName.replace(/[/\\:*?"<>|]/g, '_').replace(/\.pdf$/i, '').trim() || 'document'
 
-  // Proof of removal: scan the OUTPUT file, not the plan. Runs once per
+  // Output scan: scan the OUTPUT file, not the plan. Runs once per
   // export view; the record is not signed until it has a result, so a record
   // never claims a check that did not run.
   const [scan, setScan] = useState<ResidualScanResult | null>(null)
@@ -192,14 +192,14 @@ export function ExportPanel({ result, onStartOver, onGoBack, t }: Props) {
         <RedactedPreview pdfBytes={redactedPdfBytes as Uint8Array} />
       </div>
 
-      {/* Proof of removal: the scan of the actual output file. */}
+      {/* Output scan: the scan of the actual output file. */}
       <div className={`rounded-xl border px-4 py-3 text-sm ${scan ? (scanPassed(scan) ? 'border-brand-green/40 bg-brand-green/5' : 'border-red-300 bg-red-50') : 'border-gray-200 bg-gray-50'}`} role="status" aria-live="polite">
         {scanError ? (
           <span className="text-red-700">Residual scan could not run: {scanError}. The record will say so.</span>
         ) : scan ? (
           <span className={scanPassed(scan) ? 'text-gray-900' : 'text-red-700'}>
-            <b>{scanPassed(scan) ? 'Proof of removal: PASS' : `Proof of removal: FAIL (${scan.residual_findings} finding${scan.residual_findings === 1 ? '' : 's'})`}</b>
-            {' · '}{scan.redacted_pages} redacted page{scan.redacted_pages === 1 ? '' : 's'} rendered and OCR&rsquo;d ({scan.ocr_chars_read} characters read back), {scan.spans_checked} span{scan.spans_checked === 1 ? '' : 's'} checked, text objects and metadata scanned. Written into the signed record.
+            <b>{scanPassed(scan) ? 'Output scan: PASS' : `Output scan: FAIL (${scan.residual_findings} finding${scan.residual_findings === 1 ? '' : 's'})`}</b>
+            {' · '}{scan.redacted_pages} redacted page{scan.redacted_pages === 1 ? '' : 's'} rendered and OCR&rsquo;d ({scan.ocr_chars_read} characters read back), {scan.spans_checked} span{scan.spans_checked === 1 ? '' : 's'} checked, text objects and metadata scanned. Written into the signed record. Bounds scans its own output for every value you chose to redact and signs the result. It cannot show that nothing was missed, so review every page.
           </span>
         ) : (
           <span className="text-gray-600">Scanning the redacted file for anything that was meant to be removed&hellip;</span>

@@ -12,7 +12,7 @@ export default defineConfig({
       manifest: {
         name: 'Bounds: Private PDF Redaction',
         short_name: 'Bounds',
-        description: 'Zero-trust PDF PII redaction. Everything runs in your browser. Nothing leaves your device.',
+        description: 'PDF PII redaction in your browser. Document content never leaves your browser.',
         theme_color: '#009B72',
         background_color: '#ffffff',
         display: 'standalone',

@@ -127,7 +127,6 @@
   "about_bert_stack": "Gemma 4 E2B contextuele PHI · BERT meertalige NER · Tesseract OCR · gezichtsherkenning · 40+ regex-patronen in 9 talen",
   "about_reversible": "Redacted pages are rasterised. Text layer destroyed, not covered. Reversible with AES-256-GCM key file.",
   "about_annotations": "Legal footer and page annotations. Add notes directly to the PDF, like Adobe Acrobat comments.",
-  "about_audit": "Audit report included: risk score, breakdown by PII type, GDPR Art. 83 exposure.",
   "about_built_by": "Bounds · Apache-2.0 Licence",
   "about_source": "Source",
   "options_custom": "Custom",
@@ -174,5 +173,5 @@
   "footer_github": "GitHub",
   "footer_chrome_ext": "Chrome extension",
   "drop_privacy_note": "Alle AI draait lokaal via WebAssembly. Na het eerste laden: geen uploads, geen servers.",
-  "about_extension": "Optionele Chrome-extensie onderschept PDF-uploads op elke site (Gmail, patiëntportalen, banken). Apart installeren via de Chrome Web Store."
+  "about_extension": "Optional Chrome extension: offers a reminder before you upload a PDF; it does not read or send the file. Install separately from the Chrome Web Store."
 }

@@ -9,7 +9,7 @@ export interface BatchItem {
   file: File
   status: 'queued' | 'processing' | 'done' | 'error'
   result?: PipelineResult
-  /** Proof-of-removal scan of this file's output; null if the scan could not run. */
+  /** Output scan of this file's redacted PDF; null if the scan could not run. */
   scan?: ResidualScanResult | null
   /** The signed redaction record for this file, as JSON text. */
   recordJson?: string
@@ -122,7 +122,7 @@ export function BatchPanel({ items, onStartOver }: Props) {
               <p className="text-sm font-medium text-gray-800 truncate">{item.file.name}</p>
               {item.status === 'done' && (
                 <p className={`text-[11px] font-mono uppercase tracking-wider ${item.scan ? (scanPassed(item.scan) ? 'text-emerald-600' : 'text-red-600') : 'text-gray-400'}`}>
-                  {item.scan ? (scanPassed(item.scan) ? `Proof of removal: PASS · ${item.scan.ocr_chars_read} chars read back` : `Proof of removal: FAIL · ${item.scan.residual_findings} finding(s)`) : 'Proof of removal: not run'} · signed record included
+                  {item.scan ? (scanPassed(item.scan) ? `Output scan: PASS · ${item.scan.ocr_chars_read} chars read back` : `Output scan: FAIL · ${item.scan.residual_findings} finding(s)`) : 'Output scan: not run'} · signed record included
                 </p>
               )}
               {item.status === 'done' && item.result && (

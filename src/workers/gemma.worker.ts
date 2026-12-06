@@ -205,7 +205,7 @@ self.onmessage = async (e: MessageEvent<{ id: number; text: string; pageIndex: n
     if (backend === 'unavailable') {
       postMessage({
         id,
-        error: 'No Gemma 4 backend available. Install Ollama with `ollama pull gemma4:e2b` and start the daemon, or serve the app under cross-origin isolation (COOP same-origin + COEP require-corp) so the in-browser WebLLM fallback can load.',
+        error: 'No Gemma 4 backend available. Gemma 4 needs a local Ollama: install Ollama, run `ollama pull gemma4:e2b` and start the daemon.',
       })
       return
     }

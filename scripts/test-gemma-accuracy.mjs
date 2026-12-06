@@ -87,9 +87,9 @@ for the purpose of treatment and billing in accordance with the Swiss FADP.
 `
 
 // Ground truth: contextual PHI shapes Gemma is responsible for catching.
-// These are spans that regex and NER systematically miss but that a HIPAA
-// Safe Harbor #17 auditor would flag. Names, dates, addresses, IBANs, etc
-// belong to other layers and are intentionally NOT in this list.
+// These are health details written in prose, which the regex and NER layers
+// do not target. Names, dates, addresses, IBANs, etc belong to other layers
+// and are intentionally NOT in this list.
 const EXPECTED = [
   // inline diagnosis (no structured label)
   { phrase: 'generalised anxiety disorder', category: 'inline_diagnosis' },

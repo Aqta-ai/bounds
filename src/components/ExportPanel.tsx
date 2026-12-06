@@ -30,8 +30,10 @@ const RISK_WIDTH: Record<RiskLevel, string> = {
   clean: 'w-0', low: 'w-1/5', medium: 'w-2/5', high: 'w-3/5', critical: 'w-full',
 }
 
-function RiskBar({ level, score, label }: { level: RiskLevel; score: number; label: string }) {
+// cleanLabel is the text for the clean level: "None kept" after redaction, "None found" for the Before bar.
+function RiskBar({ level, score, label, cleanLabel }: { level: RiskLevel; score: number; label: string; cleanLabel?: string }) {
   const c = RISK_COLORS[level]
+  const levelLabel = level === 'clean' && cleanLabel ? cleanLabel : c.label
   return (
     <div className="flex items-center gap-3">
       <span className="text-xs text-gray-500 w-24 sm:w-32 shrink-0">{label}</span>
@@ -39,7 +41,7 @@ function RiskBar({ level, score, label }: { level: RiskLevel; score: number; lab
         <div className={`h-2 rounded-full transition-all duration-500 ${c.bar} ${RISK_WIDTH[level]}`} />
       </div>
       <span className={`text-xs font-semibold w-16 text-right ${c.text}`}>
-        {c.label} {score > 0 ? `(${score})` : ''}
+        {levelLabel} {score > 0 ? `(${score})` : ''}
       </span>
     </div>
   )
@@ -228,7 +230,7 @@ export function ExportPanel({ result, onStartOver, onGoBack, t, language = 'en' 
             <TrendingDown className="w-3 h-3 text-brand-green" />
             <span className="text-xs font-semibold text-gray-600">{t('export_risk_reduction')}</span>
           </div>
-          <RiskBar level={preRedactionRiskLevel} score={preRedactionRiskScore} label={t('export_risk_before')} />
+          <RiskBar level={preRedactionRiskLevel} score={preRedactionRiskScore} label={t('export_risk_before')} cleanLabel="None found" />
           {allRedacted ? (
             <div className="flex items-center gap-3">
               <span className="text-xs text-gray-500 w-24 sm:w-32 shrink-0">{t('export_risk_after')}</span>

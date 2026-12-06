@@ -4,7 +4,7 @@
 [![Gemma 4 inside](https://img.shields.io/badge/Gemma%204-inside-4A6B62?style=for-the-badge)](https://www.npmjs.com/package/bounds-gemma)
 [![Apache--2.0 engine](https://img.shields.io/badge/Engine-Apache--2.0-blue?style=for-the-badge)](https://www.npmjs.com/package/bounds-gemma)
 
-**Bounds scans its own output for every value you chose to redact and signs the result. It cannot show that nothing was missed, so review every page.**
+**Redact personal information from PDFs on your device, then scan the output file and sign the result.**
 
 Detection runs on your device and, when you run Bounds locally with Ollama, contextual PHI detection with Gemma 4, so the document never has to leave the machine that opened it. After redaction, anyone can check the signed record against the output file offline with a ninety-line script.
 

@@ -19,7 +19,7 @@ interface Props {
 }
 
 const RISK_COLORS: Record<RiskLevel, { bar: string; text: string; label: string }> = {
-  clean:    { bar: 'bg-emerald-500', text: 'text-emerald-600', label: 'Clean' },
+  clean:    { bar: 'bg-emerald-500', text: 'text-emerald-600', label: 'None kept' },
   low:      { bar: 'bg-green-500',   text: 'text-green-600',   label: 'Low' },
   medium:   { bar: 'bg-yellow-500',  text: 'text-yellow-700',  label: 'Medium' },
   high:     { bar: 'bg-orange-500',  text: 'text-orange-600',  label: 'High' },

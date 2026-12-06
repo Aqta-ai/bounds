@@ -72,7 +72,7 @@ export function buildPrivacySummary(
     ? `${count} item${count !== 1 ? 's' : ''} selected for redaction.`
     : isClean
       ? 'Bounds covered the selected items it could locate with solid boxes and flattened those pages to images. Items you did not select, and anything Bounds did not detect or locate, remain.'
-      : `${count} item${count !== 1 ? 's' : ''} redacted. Review any unselected detections before sharing.`
+      : `${count} item${count !== 1 ? 's' : ''} covered on redacted pages. Review any unselected detections before sharing.`
 
   return `${lead}. ${outcome}`
 }

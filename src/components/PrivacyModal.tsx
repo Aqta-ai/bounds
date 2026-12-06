@@ -60,7 +60,7 @@ export function PrivacyModal({ onClose }: Props) {
             <Code className="w-4 h-4 text-brand-green mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-semibold text-gray-800">Open source and auditable</p>
-              <p className="text-xs text-gray-500 mt-0.5">Open DevTools, go to Network, and upload a PDF: no outgoing request carries document bytes. BERT NER, UltraFace and OCR language packs download from public hosts on first use; each new OCR language downloads once. The optional Gemma 4 layer runs only through a local Ollama daemon. The full source is on GitHub under Apache-2.0.</p>
+              <p className="text-xs text-gray-500 mt-0.5">Open DevTools, go to Network, and upload a PDF: no outgoing request carries document bytes. BERT NER downloads from Hugging Face and non-English OCR language packs from tessdata.projectnaptha.com on first use; each new OCR language downloads once. The optional Gemma 4 layer runs only through a local Ollama daemon. The full source is on GitHub under Apache-2.0.</p>
             </div>
           </div>
         </div>

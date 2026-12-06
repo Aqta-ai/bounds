@@ -47,4 +47,9 @@ describe('buildPrivacySummary wording', () => {
     expect(s.startsWith('This document contained other identifiers. ')).toBe(true)
     expect(s).not.toContain('undefined')
   })
+
+  it('does not say "redacted" for the outcome when residual risk is above low', () => {
+    const s = buildPrivacySummary([det('EMAIL'), det('PHONE')], 'high')
+    expect(s).toContain('2 items covered on redacted pages. Review any unselected detections before sharing.')
+  })
 })

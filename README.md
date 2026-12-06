@@ -1,7 +1,7 @@
 # bounds
 
 [![Live App](https://img.shields.io/badge/Live_App-009E60?style=for-the-badge)](https://bounds.aqta.ai/)
-[![Gemma 4 inside](https://img.shields.io/badge/Gemma%204-inside-4A6B62?style=for-the-badge)](https://www.npmjs.com/package/bounds-gemma)
+[![Gemma 4 optional](https://img.shields.io/badge/Gemma%204-optional-4A6B62?style=for-the-badge)](https://www.npmjs.com/package/bounds-gemma)
 [![Apache--2.0 engine](https://img.shields.io/badge/Engine-Apache--2.0-blue?style=for-the-badge)](https://www.npmjs.com/package/bounds-gemma)
 
 **Redact personal information from PDFs on your device, then scan the output file and sign the result.**
@@ -32,7 +32,7 @@ Bounds finds and redacts personal information in PDFs using on-device AI. No acc
 
 ## Features
 
-- **Four detection layers in your browser, plus an optional Gemma 4 layer when you run Bounds locally with Ollama**: regex patterns, BERT NER (10 trained languages with cross-lingual transfer across mBERT's 104-language pretraining corpus), Tesseract OCR (100% word accuracy on a 42-word synthetic test page, 97.6% on a rotated, noisy JPEG copy of it; `scripts/test-ocr-accuracy.mjs`), face detection, **and, optionally, Gemma 4 for health details written in prose (measured in [`eval/`](eval/): span recall 0.97, precision 0.78 on a labelled synthetic set in English, French and German; precision is enforced by the in-corpus substring guardrail, so surviving spans are byte-identical to the source text)**
+- **Four detection layers in your browser, plus an optional Gemma 4 layer when you run Bounds locally with Ollama**: regex patterns, BERT NER (10 trained languages with cross-lingual transfer across mBERT's 104-language pretraining corpus), Tesseract OCR (100% word accuracy on a 42-word synthetic test page, 97.6% on a rotated, noisy JPEG copy of it; `scripts/test-ocr-accuracy.mjs`), face detection, **and, optionally, Gemma 4 for health details written in prose (measured in [`eval/`](eval/): span recall 0.97, precision 0.78 on a labelled synthetic set in English, French and German; the in-corpus substring guardrail ensures every surviving span is byte-identical to the source text)**
 - **Gemma 4, Ollama-first**: contextual layer uses `gemma4:e2b` on a local Ollama daemon when available. WebLLM (`gemma-4-E2B-it-q4f16_1-MLC`) is wired and turns on when the MLC build is published; until then, without Ollama the other four layers run alone. No silent substitute of older Gemma.
 - **Encrypted vault**: restore the original values (not the file) with your `.key`
 - **Works offline**: layers 1-4 (regex / BERT / OCR / faces) run in-browser via WebAssembly + WebGPU; the Gemma 4 layer runs on a local Ollama daemon. Airplane mode after your language packs and models have downloaded.

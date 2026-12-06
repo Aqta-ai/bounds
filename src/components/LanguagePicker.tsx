@@ -45,8 +45,7 @@ export function LanguagePicker({ value, onChange, label }: Props) {
   const [status, setStatus] = useState<PackStatus>('bundled')
 
   // English is bundled locally; every other pack is lazy-fetched from the
-  // tessdata CDN on first selection, then cached by the service worker so
-  // it works offline forever after.
+  // tessdata CDN on first selection, then cached by the service worker.
   useEffect(() => {
     if (value === 'en') { setStatus('bundled'); return }
     if (cached.has(value)) { setStatus('cached'); return }

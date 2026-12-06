@@ -203,7 +203,6 @@ export function ExportPanel({ result, onStartOver, onGoBack, t, language = 'en' 
         ) : scan && scanNothingToCheck(scan) ? (
           <span className="text-gray-700">
             <b>Output scan: nothing to check (no items selected)</b>
-            {' · '}The signed record says so instead of PASS. Bounds scans its own output for every value you chose to redact and signs the result. It cannot show that nothing was missed, so review every page.
           </span>
         ) : scan ? (
           <span className={scanPassed(scan) ? 'text-gray-900' : 'text-red-700'}>

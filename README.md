@@ -6,7 +6,7 @@
 
 **Redact personal information from PDFs on your device, then scan the output file and sign the result.**
 
-Detection runs on your device and, when you run Bounds locally with Ollama, contextual PHI detection with Gemma 4, so the document never has to leave the machine that opened it. After redaction, anyone can check the signed record against the output file offline with a ninety-line script.
+Detection runs on your device, including contextual PHI detection with Gemma 4 when you run Bounds locally with Ollama, so the document never has to leave the machine that opened it. After redaction, anyone can check the signed record against the output file offline with a ninety-line script.
 
 ```text
 document ──► regex · BERT NER · OCR · faces · Gemma 4 (local Ollama) ──► candidate spans
@@ -27,11 +27,6 @@ Bounds finds and redacts personal information in PDFs using on-device AI. No acc
 > **Optional Gemma 4 layer.** Bounds has four detection layers in your browser, plus an optional layer powered by Google's Gemma 4 E2B when you run Bounds locally with Ollama. It detects health details written in prose (diagnoses, medications, treatments), for review before redaction, and it runs without sending document bytes anywhere. Preferred path: local Ollama (`gemma4:e2b`). An in-browser WebLLM path is wired for `gemma-4-E2B-it-q4f16_1-MLC` and activates when that MLC build is available; until then, without Ollama the other four layers run alone (no silent fallback to older Gemma).
 >
 > The Gemma 4 pipeline is published as a standalone Apache-2.0 package, [bounds-gemma on npm](https://www.npmjs.com/package/bounds-gemma). Install it with `npm i bounds-gemma` and run the same contextual PHI detection against your own pipelines. It runs through a local Ollama daemon; nothing is sent to a server.
-
-
-![Bounds: upload, four detections, redaction, the output scan, and the offline check](docs/media/output-scan.gif)
-
-*Twelve seconds of the live app: detections, redaction, then the output file is scanned and the result signed into the record. Recorded on bounds.aqta.ai, nothing staged.*
 
 ---
 
@@ -71,7 +66,7 @@ npm install
 npm run dev
 ```
 
-On first use, the BERT NER model (~179 MB) downloads once and caches in the browser. The Gemma 4 contextual layer requires a local Ollama daemon with `ollama pull gemma4:e2b` (~7 GB); without it the other four layers run alone. Subsequent runs are instant.
+On first use, the BERT NER model (~179 MB) downloads once and caches in the browser. The Gemma 4 contextual layer requires a local Ollama daemon with `ollama pull gemma4:e2b` (~7 GB); without it the other four layers run alone. Later runs reuse the cached model.
 
 ```bash
 npm run build       # Production build
@@ -125,8 +120,6 @@ Boxes are placed from per-glyph positions measured with the page's own font, not
 average character width; an earlier build drifted on proportional fonts and could leave the
 first or last glyph of a span standing, which the whole-span search above could not see. The
 fragment check exists so that class of failure now fails the record instead of passing it.
-
-![Export step: the output scan result, PASS, one redacted page rendered and OCR'd, 104 characters read back, four spans checked](docs/media/output-scan.png)
 
 ### Verify without Bounds
 

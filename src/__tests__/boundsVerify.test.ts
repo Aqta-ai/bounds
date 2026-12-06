@@ -54,6 +54,12 @@ describe('bounds-verify, the standalone verifier', () => {
     const { verification: _v, ...noScan } = base; void _v
     expect(run(signed(noScan), pdf).out.checks.find((c: { name: string }) => c.name === 'RESIDUAL').pass).toBe(false)
   })
+  it('does not treat a NOTHING_TO_CHECK record as a PASS', () => {
+    const nothing = signed({ ...base, verification: { ...PASS_SCAN, spans_checked: 0, residual_text_scan: 'NOTHING_TO_CHECK', pdf_object_scan: 'NOTHING_TO_CHECK', rendered_ocr_scan: 'NOTHING_TO_CHECK', metadata_scan: 'NOTHING_TO_CHECK' } })
+    const residual = run(nothing, pdf).out.checks.find((c: { name: string }) => c.name === 'RESIDUAL')
+    expect(residual.pass).toBe(false)
+    expect(residual.detail).toContain('nothing to check')
+  })
   it('skips the file hash but still verifies when no PDF is given', () => {
     const { code, out } = run(signed(base))
     expect(code).toBe(0); expect(out.checks.find((c: { name: string }) => c.name === 'FILE HASH').pass).toBeNull()

@@ -2,7 +2,7 @@ import { Loader2, CheckCircle2, AlertCircle, Clock, Download, RefreshCw, FileTex
 import type { PipelineResult, RiskLevel } from '../types'
 import { downloadBlob } from '../utils/fileUtils'
 import { buildZip } from '../utils/zipUtils'
-import { scanPassed, type ResidualScanResult } from '../pipeline/ResidualScan'
+import { scanNothingToCheck, scanPassed, type ResidualScanResult } from '../pipeline/ResidualScan'
 
 export interface BatchItem {
   id: string
@@ -121,8 +121,8 @@ export function BatchPanel({ items, onStartOver }: Props) {
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-gray-800 truncate">{item.file.name}</p>
               {item.status === 'done' && (
-                <p className={`text-[11px] font-mono uppercase tracking-wider ${item.scan ? (scanPassed(item.scan) ? 'text-emerald-600' : 'text-red-600') : 'text-gray-400'}`}>
-                  {item.scan ? (scanPassed(item.scan) ? `Output scan: PASS · ${item.scan.ocr_chars_read} chars read back` : `Output scan: FAIL · ${item.scan.residual_findings} finding(s)`) : 'Output scan: not run'} · signed record included
+                <p className={`text-[11px] font-mono uppercase tracking-wider ${item.scan ? (scanNothingToCheck(item.scan) ? 'text-gray-500' : scanPassed(item.scan) ? 'text-emerald-600' : 'text-red-600') : 'text-gray-400'}`}>
+                  {item.scan ? (scanNothingToCheck(item.scan) ? 'Output scan: nothing to check (no items selected)' : scanPassed(item.scan) ? `Output scan: PASS · ${item.scan.ocr_chars_read} chars read back` : `Output scan: FAIL · ${item.scan.residual_findings} finding(s)`) : 'Output scan: not run'} · signed record included
                 </p>
               )}
               {item.status === 'done' && item.result && (

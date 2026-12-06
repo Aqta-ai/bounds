@@ -31,8 +31,8 @@ export function PrivacyModal({ onClose }: Props) {
           <div className="flex items-start gap-3">
             <WifiOff className="w-4 h-4 text-brand-green mt-0.5 shrink-0" />
             <div>
-              <p className="text-sm font-semibold text-gray-800">Document content never leaves your browser</p>
-              <p className="text-xs text-gray-500 mt-0.5">All PDF processing, AI inference, and encryption happens entirely inside your browser. We have no server that receives your files - not even metadata. On first use the app downloads model files and OCR language packs from Hugging Face and tessdata.projectnaptha.com; those requests carry no document content.</p>
+              <p className="text-sm font-semibold text-gray-800">Document content never leaves your device</p>
+              <p className="text-xs text-gray-500 mt-0.5">All PDF processing, AI inference, and encryption happens entirely inside your browser. We have no server that receives your files, not even metadata. On first use the app downloads model files and OCR language packs from Hugging Face and tessdata.projectnaptha.com; those requests carry no document content.</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
@@ -46,21 +46,21 @@ export function PrivacyModal({ onClose }: Props) {
             <Cookie className="w-4 h-4 text-brand-green mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-semibold text-gray-800">No cookies</p>
-              <p className="text-xs text-gray-500 mt-0.5">Bounds sets no cookies. Your language preference is stored in <code className="text-xs bg-gray-100 px-1 rounded">localStorage</code> on your device only - never sent anywhere.</p>
+              <p className="text-xs text-gray-500 mt-0.5">Bounds sets no cookies. Your language preference is stored in <code className="text-xs bg-gray-100 px-1 rounded">localStorage</code> on your device only, never sent anywhere.</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
             <HardDrive className="w-4 h-4 text-brand-green mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-semibold text-gray-800">What stays on your device</p>
-              <p className="text-xs text-gray-500 mt-0.5">AI models (BERT, Tesseract, Gemma 4) are cached in your browser's IndexedDB after first load. You can clear them any time via browser settings. No personal data is ever cached.</p>
+              <p className="text-xs text-gray-500 mt-0.5">AI models (BERT, Tesseract) are cached in your browser after first use. You can clear them any time via browser settings. No personal data is ever cached.</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
             <Code className="w-4 h-4 text-brand-green mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-semibold text-gray-800">Open source and auditable</p>
-              <p className="text-xs text-gray-500 mt-0.5">Every claim above is verifiable. Open DevTools, go to Network, and upload a PDF: you will see zero outgoing requests carrying document bytes. Model files (BERT NER, Gemma 4 E2B, Tesseract, UltraFace) load once from public CDNs on first use; subsequent uses are fully offline. The full source is on GitHub under Apache-2.0.</p>
+              <p className="text-xs text-gray-500 mt-0.5">Open DevTools, go to Network, and upload a PDF: no outgoing request carries document bytes. BERT NER, UltraFace and OCR language packs download from public hosts on first use; each new OCR language downloads once. The optional Gemma 4 layer runs only through a local Ollama daemon. The full source is on GitHub under Apache-2.0.</p>
             </div>
           </div>
         </div>

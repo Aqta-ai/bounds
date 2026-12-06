@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from 'react'
-import { CheckSquare, Square, ChevronLeft, ChevronRight, Loader2, UploadCloud, ShieldCheck, Plus, X, Sparkles, Pencil, MessageSquarePlus } from 'lucide-react'
+import { CheckSquare, Square, ChevronLeft, ChevronRight, Loader2, UploadCloud, FileSearch, Plus, X, Sparkles, Pencil, MessageSquarePlus } from 'lucide-react'
 import type { Annotation, BBox, Detection, PiiType, RedactionOptions } from '../types'
 import { DEFAULT_REDACTION_OPTIONS } from '../types'
 import { RedactionBadge } from './RedactionBadge'
@@ -184,8 +184,8 @@ export function RedactionReview({
   if (isCleanDocument) {
     return (
       <div className="flex flex-col items-center gap-6 w-full max-w-sm mx-auto py-12 text-center">
-        <div className="rounded-full bg-emerald-100 p-5">
-          <ShieldCheck className="w-10 h-10 text-emerald-600" />
+        <div className="rounded-full bg-gray-100 p-5">
+          <FileSearch className="w-10 h-10 text-gray-500" />
         </div>
         <div>
           <h2 className="text-xl font-semibold text-gray-900">{t('review_clean_title')}</h2>

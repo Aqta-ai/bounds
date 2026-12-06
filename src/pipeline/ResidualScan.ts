@@ -52,7 +52,8 @@ export interface ResidualScanDeps {
   readMetadata(outputBytes: Uint8Array): Promise<Record<string, string>>
 }
 
-export type ScanVerdict = 'PASS' | 'FAIL'
+/** NOTHING_TO_CHECK is recorded instead of PASS when no items were selected: there was nothing to look for, so a PASS would say more than the scan did. */
+export type ScanVerdict = 'PASS' | 'FAIL' | 'NOTHING_TO_CHECK'
 
 export interface ResidualFinding {
   check: 'residual_text_scan' | 'pdf_object_scan' | 'rendered_ocr_scan' | 'metadata_scan'
@@ -157,20 +158,29 @@ export async function runResidualScan(
     }
   }
 
+  // With no selected items there was nothing to look for. Say so in the record
+  // instead of PASS; a FAIL, if one somehow arose, still stands.
+  const settle = (v: ScanVerdict): ScanVerdict => (spans.length === 0 && v === 'PASS' ? 'NOTHING_TO_CHECK' : v)
+
   return {
     procedure: RESIDUAL_SCAN_PROCEDURE,
     pages_scanned: pageTexts.length,
     redacted_pages: redactedPages.size,
     spans_checked: spans.length,
     ocr_language: language,
-    residual_text_scan: residualText,
-    pdf_object_scan: pdfObject,
-    rendered_ocr_scan: renderedOcr,
-    metadata_scan: metadata,
+    residual_text_scan: settle(residualText),
+    pdf_object_scan: settle(pdfObject),
+    rendered_ocr_scan: settle(renderedOcr),
+    metadata_scan: settle(metadata),
     ocr_chars_read: ocrChars,
     residual_findings: findings.length,
     findings,
   }
+}
+
+/** True when no items were selected, so the scan had nothing to look for. */
+export function scanNothingToCheck(r: ResidualScanResult): boolean {
+  return r.spans_checked === 0 && r.residual_findings === 0
 }
 
 export function scanPassed(r: ResidualScanResult): boolean {

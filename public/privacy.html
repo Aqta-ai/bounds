@@ -74,7 +74,7 @@
     <div class="item">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18.364 5.636a9 9 0 1 1-12.728 0M12 3v9"/></svg>
       <div>
-        <h3>Document content never leaves your browser</h3>
+        <h3>Document content never leaves your device</h3>
         <p>All PDF processing, AI inference, and encryption happens entirely inside your browser. We have no server that receives your files, not even metadata. On first use the app downloads model files and OCR language packs from Hugging Face and tessdata.projectnaptha.com; those requests carry no document content.</p>
       </div>
     </div>
@@ -99,7 +99,7 @@
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
       <div>
         <h3>What stays on your device</h3>
-        <p>AI models (BERT, Tesseract) are cached in your browser's IndexedDB after the first load. You can clear them any time via browser settings. No personal data is ever cached.</p>
+        <p>AI models (BERT, Tesseract) are cached in your browser after first use. You can clear them any time via browser settings. No personal data is ever cached.</p>
       </div>
     </div>
 
@@ -107,7 +107,7 @@
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
       <div>
         <h3>Open source and auditable</h3>
-        <p>Every claim above is verifiable. Open DevTools, go to Network, and upload a PDF: you will see zero outgoing requests carrying document bytes. Model files load once from public CDNs on first use; subsequent uses are offline. The full source is on <a href="https://github.com/Aqta-ai/bounds" target="_blank" rel="noopener">GitHub</a> under Apache-2.0.</p>
+        <p>Open DevTools, go to Network, and upload a PDF: no outgoing request carries document bytes. BERT NER, UltraFace and OCR language packs download from public hosts on first use; each new OCR language downloads once. The optional Gemma 4 layer runs only through a local Ollama daemon. The full source is on <a href="https://github.com/Aqta-ai/bounds" target="_blank" rel="noopener">GitHub</a> under Apache-2.0.</p>
       </div>
     </div>
 

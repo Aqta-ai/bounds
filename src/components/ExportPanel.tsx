@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { Download, Key, FileText, RefreshCw, RotateCcw, ClipboardList, TrendingDown, PackageOpen, ShieldCheck, Star } from 'lucide-react'
-import type { PipelineResult, RiskLevel } from '../types'
+import type { Language, PipelineResult, RiskLevel } from '../types'
 import { downloadBlob } from '../utils/fileUtils'
 import { PII_TYPE_LABELS } from '../utils/colors'
 import { buildZip } from '../utils/zipUtils'
 import { buildPrivacySummary } from '../utils/summaryUtils'
 import { buildSignedRecordJson } from '../lib/redactionRecord'
-import { runResidualScan, scanPassed, type ResidualScanResult } from '../pipeline/ResidualScan'
+import { runResidualScan, scanNothingToCheck, scanPassed, type ResidualScanResult } from '../pipeline/ResidualScan'
 import { browserResidualScanDeps } from '../pipeline/residualScanBrowser'
 
 interface Props {
   result: PipelineResult
   onStartOver: () => void
   onGoBack?: () => void
+  /** Document language, used for the OCR leg of the output scan. */
+  language?: Language
   t: (key: string, vars?: Record<string, string | number>) => string
 }
 
@@ -104,7 +106,7 @@ function RedactedPreview({ pdfBytes }: { pdfBytes: Uint8Array }) {
   )
 }
 
-export function ExportPanel({ result, onStartOver, onGoBack, t }: Props) {
+export function ExportPanel({ result, onStartOver, onGoBack, t, language = 'en' }: Props) {
   const {
     redactedPdfBytes, keyFileBlob, rawKeyBlob, documentName,
     preRedactionRiskLevel, preRedactionRiskScore,
@@ -124,12 +126,12 @@ export function ExportPanel({ result, onStartOver, onGoBack, t }: Props) {
   const scanPromise = useRef<Promise<ResidualScanResult> | null>(null)
   useEffect(() => {
     let cancelled = false
-    const p = runResidualScan(redactedPdfBytes as Uint8Array, detections, 'en', browserResidualScanDeps)
+    const p = runResidualScan(redactedPdfBytes as Uint8Array, detections, language, browserResidualScanDeps)
     scanPromise.current = p
     p.then((r) => { if (!cancelled) setScan(r) })
      .catch((e) => { if (!cancelled) setScanError(String(e instanceof Error ? e.message : e)) })
     return () => { cancelled = true }
-  }, [redactedPdfBytes, detections])
+  }, [redactedPdfBytes, detections, language])
   const unredactedCount = detections.filter((d) => !d.enabled).length
   const allRedacted = unredactedCount === 0
 
@@ -193,9 +195,14 @@ export function ExportPanel({ result, onStartOver, onGoBack, t }: Props) {
       </div>
 
       {/* Output scan: the scan of the actual output file. */}
-      <div className={`rounded-xl border px-4 py-3 text-sm ${scan ? (scanPassed(scan) ? 'border-brand-green/40 bg-brand-green/5' : 'border-red-300 bg-red-50') : 'border-gray-200 bg-gray-50'}`} role="status" aria-live="polite">
+      <div className={`rounded-xl border px-4 py-3 text-sm ${scan ? (scanNothingToCheck(scan) ? 'border-gray-200 bg-gray-50' : scanPassed(scan) ? 'border-brand-green/40 bg-brand-green/5' : 'border-red-300 bg-red-50') : 'border-gray-200 bg-gray-50'}`} role="status" aria-live="polite">
         {scanError ? (
           <span className="text-red-700">Residual scan could not run: {scanError}. The record will say so.</span>
+        ) : scan && scanNothingToCheck(scan) ? (
+          <span className="text-gray-700">
+            <b>Output scan: nothing to check (no items selected)</b>
+            {' · '}The signed record says so instead of PASS. Bounds scans its own output for every value you chose to redact and signs the result. It cannot show that nothing was missed, so review every page.
+          </span>
         ) : scan ? (
           <span className={scanPassed(scan) ? 'text-gray-900' : 'text-red-700'}>
             <b>{scanPassed(scan) ? 'Output scan: PASS' : `Output scan: FAIL (${scan.residual_findings} finding${scan.residual_findings === 1 ? '' : 's'})`}</b>

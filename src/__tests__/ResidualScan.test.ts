@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { runResidualScan, scanPassed, normaliseForMatch, OCR_MIN_SPAN, type ResidualScanDeps } from '../pipeline/ResidualScan'
+import { runResidualScan, scanPassed, scanNothingToCheck, normaliseForMatch, OCR_MIN_SPAN, type ResidualScanDeps } from '../pipeline/ResidualScan'
 import type { Detection } from '../types'
 
 const det = (over: Partial<Detection>): Detection => ({
@@ -77,6 +77,14 @@ describe('residual scan', () => {
   it('ignores disabled detections and reports what it checked', async () => {
     const r = await runResidualScan(bytes, [det({ enabled: false })], 'en', deps({ extractPageTexts: async () => ['maire.osullivan@example.ie'] }))
     expect(r.spans_checked).toBe(0)
-    expect(scanPassed(r)).toBe(true)
+    // Nothing was selected, so there was nothing to look for: the record must not say PASS.
+    expect(scanPassed(r)).toBe(false)
+    expect(scanNothingToCheck(r)).toBe(true)
+    expect([r.residual_text_scan, r.pdf_object_scan, r.rendered_ocr_scan, r.metadata_scan]).toEqual(Array(4).fill('NOTHING_TO_CHECK'))
+  })
+  it('still reports PASS, not nothing-to-check, when at least one item was checked', async () => {
+    const r = await runResidualScan(bytes, [det({})], 'en', deps({}))
+    expect(scanNothingToCheck(r)).toBe(false)
+    expect(r.residual_text_scan).toBe('PASS')
   })
 })

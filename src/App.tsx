@@ -62,7 +62,8 @@ export function App() {
         // Show deterministic summary immediately, no spinner needed
         setReviewAiSummary(buildPrivacySummary(dr.detections, undefined, 'review'))
         setReviewAiSummaryLoading(false)
-        // The model-written summary for the audit .json runs in the background; the UI does not wait for it
+        // Optional background call to the local summary model. Its result is not used yet:
+        // the audit record carries the deterministic summary built at export.
         generateSummary(dr.detections).catch(() => {})
         setStep(2)
       } catch (err) {
@@ -239,16 +240,16 @@ export function App() {
             <div className="text-center max-w-lg">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-green border border-brand-green/30 bg-brand-green/5 rounded-full px-3 py-1 mb-2">
                 <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-brand-green" />
-                Now with Gemma 4 contextual PHI
+                Optional Gemma 4 layer when you run Bounds locally with Ollama
               </span>
               <h1 className="text-3xl font-bold text-gray-900 tracking-tight leading-tight">
-                Redact PDFs.<br />Nothing leaves your device.
+                Redact PDFs.<br />Your file never leaves your device.
               </h1>
               <p className="text-base font-medium text-brand-green mt-1">
                 {t('hero_tagline')}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-1.5 mt-3">
-                {['Gemma 4', 'AES-256-GCM'].map((badge) => (
+                {['AES-256-GCM', 'Apache-2.0'].map((badge) => (
                   <span key={badge} className="text-xs font-medium text-gray-400 border border-gray-200 rounded-full px-2 py-0.5 whitespace-nowrap">{badge}</span>
                 ))}
               </div>
@@ -350,7 +351,7 @@ export function App() {
         )}
 
         {step === 3 && result && (
-          <ExportPanel result={result} onStartOver={handleStartOver} onGoBack={() => setStep(2)} t={t} />
+          <ExportPanel result={result} onStartOver={handleStartOver} onGoBack={() => setStep(2)} t={t} language={language} />
         )}
       </main>
 

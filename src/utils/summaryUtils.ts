@@ -12,7 +12,7 @@ export function buildPrivacySummary(
   const enabled = detections.filter((d) => d.enabled)
 
   if (enabled.length === 0) {
-    return 'Bounds found no personal data with its detectors. Check the document yourself before sharing.'
+    return "Bounds' detectors found no personal data. They do not read filled form fields, and pages without detections are exported unchanged, including annotations and attachments. Check the document yourself before sharing."
   }
 
   const types = new Set(enabled.map((d) => d.type))
@@ -37,7 +37,7 @@ export function buildPrivacySummary(
   // Build an ordered label list: most sensitive first
   const parts: string[] = []
 
-  if (hasHealth)     parts.push('special-category health records (GDPR Art. 9)')
+  if (hasHealth)     parts.push('health information')
   if (hasSSN)        parts.push('government-issued identification numbers')
   if (hasPassport)   parts.push('passport numbers')
   if (hasIBAN)       parts.push('financial account and IBAN details')
@@ -52,7 +52,10 @@ export function buildPrivacySummary(
 
   // Compose the lead sentence
   let lead: string
-  if (parts.length === 1) {
+  if (parts.length === 0) {
+    // Detected types outside the named tiers (for example a URL or a face).
+    lead = 'This document contained other identifiers'
+  } else if (parts.length === 1) {
     lead = `This document contained ${parts[0]}`
   } else if (parts.length === 2) {
     lead = `This document contained ${parts[0]} and ${parts[1]}`
@@ -68,7 +71,7 @@ export function buildPrivacySummary(
   const outcome = stage === 'review'
     ? `${count} item${count !== 1 ? 's' : ''} selected for redaction.`
     : isClean
-      ? `${count} selected item${count !== 1 ? 's are' : ' is'} flattened into images on the redacted pages. Items you did not select, and anything Bounds did not detect, remain.`
+      ? 'Bounds covered the selected items it could locate with solid boxes and flattened those pages to images. Items you did not select, and anything Bounds did not detect or locate, remain.'
       : `${count} item${count !== 1 ? 's' : ''} redacted. Review any unselected detections before sharing.`
 
   return `${lead}. ${outcome}`

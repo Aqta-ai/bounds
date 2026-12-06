@@ -125,7 +125,7 @@ export function LoadingOverlay({ step, t }: Props) {
           <p className="text-xs font-semibold text-brand-green">{t('loading_never_leaves')}</p>
           <div className="flex gap-4 text-xs text-gray-500">
             <span>
-              {t('loading_doc_uploads')} <span className="font-semibold text-brand-green">0 bytes</span>
+              {t('loading_doc_uploads')} <span className="font-semibold text-brand-green">none</span>
             </span>
             <span>
               {t('loading_network_requests')} <span className="font-semibold text-gray-700">{requestCount}</span>

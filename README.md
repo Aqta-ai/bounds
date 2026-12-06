@@ -34,7 +34,7 @@ Bounds scans its own output for every value you chose to redact and signs the re
 
 ## Detection layers
 
-Four layers run in your browser. A fifth, optional layer runs through a local Ollama when you run Bounds locally.
+Four layers run in your browser. An optional Gemma 4 layer runs through a local Ollama when you run Bounds locally.
 
 | Layer | Finds | Runs |
 |---|---|---|

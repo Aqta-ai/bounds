@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/media/bounds-dark.png">
+  <img src="./docs/media/bounds-light.png" width="100%" alt="Bounds. Redact PDFs in your browser. Your file never leaves your device. A browser window with one piece of text blacked out.">
+</picture>
+
 <p align="center">
   <a href="https://bounds.aqta.ai/"><strong>Try Bounds</strong></a> ·
   <a href="https://www.npmjs.com/package/bounds-gemma">bounds-gemma on npm</a> ·
